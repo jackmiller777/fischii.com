@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fischii</title>
+  <meta name="description" content="A fish tank made of letters, to write notes in.">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/assets/index-BA-gYffm.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CzKLQmI_.css">
+</head>
+<body>
+  <header>
+    <span id="warning" role="alert"></span>
+    <span id="news" role="status"></span>
+    <span class="space"></span>
+    <div id="pages">
+      <button id="older" type="button" title="Older saved note (Page Up)" aria-label="Older saved note">&lt;</button>
+      <span id="page"></span>
+      <button id="newer" type="button" title="Newer note (Page Down)" aria-label="Newer note">&gt;</button>
+      <button id="save" type="button" title="Save this note and start a new one (Ctrl+S)">Save</button>
+      <button id="eat-text" type="button" title="Piranhas eat the text of this note, without saving it. Ctrl+Z brings it back">Eat text</button>
+    </div>
+    <button id="eat-fish" type="button" title="Piranhas eat everything that swims, except the main fish (Delete)">Eat fish</button>
+    <button id="edit-tank" type="button" title="Add, move and delete what stands in the tank, and paint rock (t)">Edit tank</button>
+    <button id="open-help" type="button" title="Instructions (?)">Instructions</button>
+  </header>
+  <div id="view"><main id="tank">
+    <div id="water" class="picture" role="img" aria-label="A fish tank drawn with letters"></div>
+    <div id="above-back" class="note back" aria-hidden="true"><span></span></div>
+    <div id="main-back" class="note back" aria-hidden="true"><span></span></div>
+    <textarea id="above" class="note" aria-label="Title, above the water" spellcheck="false" maxlength="20000"></textarea>
+    <textarea id="main" class="note" aria-label="Notes" spellcheck="false" maxlength="20000"></textarea>
+    <div id="front" class="picture" aria-hidden="true"></div>
+    <div id="picked" aria-hidden="true" hidden></div>
+  </main></div>
+  <aside id="editor" aria-label="Edit the tank"></aside>
+  <p id="debug" hidden></p>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><h1 id="help-title">Instructions</h1><button>Close</button></form>
+    <h2>Write</h2>
+    <dl>
+      <dt>Click the middle, or e</dt><dd>Write a note</dd>
+      <dt>Click above the water</dt><dd>Write a title</dd>
+      <dt>Tab</dt><dd>Go between the note and the title</dd>
+      <dt>Esc</dt><dd>Go back to the tank, where the keys below work</dd>
+    </dl>
+    <h2>Keep notes</h2>
+    <dl>
+      <dt>Ctrl+S</dt><dd>Save the note and start a new one. Piranhas clear it away</dd>
+      <dt>Page Up, Page Down</dt><dd>Go through your saved notes</dd>
+      <dt>Eat text button</dt><dd>Piranhas eat the text, and it is not saved. Ctrl+Z brings it back</dd>
+      <dt>Select, then Enter</dt><dd>Turn the drawing that you selected into a fish. Shift+Enter makes a new line instead</dd>
+    </dl>
+    <p>What you write saves by itself, in this browser only. Nobody else can see it, and it is gone if you clear the data of this site.</p>
+    <h2>The fish and the crab</h2>
+    <dl>
+      <dt>Arrows</dt><dd>Swim</dd>
+      <dt>Space</dt><dd>Turn swimming by itself on or off</dd>
+      <dt>r, j, b</dt><dd>Random move, jump if it is near the surface, blow a bubble</dd>
+      <dt>f</dt><dd>Drop some food</dd>
+      <dt>n, d</dt><dd>One more fish, or the fish dies</dd>
+      <dt>o, p</dt><dd>The crab pinches left or right. Hold it down to walk</dd>
+    </dl>
+    <h2>Edit the tank</h2>
+    <dl>
+      <dt>t, or Edit tank</dt><dd>Start, and again to stop. The tank stands still meanwhile. It saves by itself</dd>
+      <dt>Esc, Enter, n, p, o</dt><dd>The tabs of the panel: Select, Scenery, Animals, Paint and Copies</dd>
+      <dt>1, 2, 3</dt><dd>Where it is. The front covers all animals, the middle only the big ones and the crab, and the back none. It works the same for what is picked, what you add, and the brush</dd>
+      <dt>4, 5</dt><dd>Solid, so that animals swim round it, or not solid, so that they swim through. The line under the buttons says what that does</dd>
+      <dt>Click, or Tab</dt><dd>Pick a plant, a thing, an animal or rock. Click again for what is behind it</dd>
+      <dt>Arrows, or wasd</dt><dd>Move it. Shift goes faster. Dragging works too</dd>
+      <dt>k, [ and ]</dt><dd>Put it in two parts, each with its own place, as the double rock has. k goes from one part to the next, and [ and ] move where it is parted</dd>
+      <dt>x, c, g, f, b</dt><dd>Delete it, copy it, drop it to the ground, flip it, or reshape rock with the brush. An animal that is flipped starts out facing the other way</dd>
+      <dt>+ and -</dt><dd>More or fewer of an animal, a taller or shorter weed, a larger or smaller brush</dd>
+      <dt>Enter, or n</dt><dd>Add a piece, or an animal that lives in this tank from then on. Click a heading to open or close its list. Another kind of portal takes the place of the old one. Click in the tank to put a piece there, with Shift to put more. An animal comes out of the portal when you press Done. Type to search</dd>
+      <dt>Color squares</dt><dd>Give an animal or its whole group another color, before you add it or after. Normal is the color it had</dd>
+      <dt>p</dt><dd>Paint. The mouse paints, and its right button erases. Or move the brush with the arrows, hold Space to paint and x to erase</dd>
+      <dt>q, g, e, c</dt><dd>While you paint: rock, what grows on it, the eraser, or adjust the rock that is there. 0 is all layers</dd>
+      <dt>6, 7</dt><dd>While you paint: draw the walls / \ _ where rock of two layers meets, or leave them off</dd>
+      <dt>r, k, v</dt><dd>While you paint: rock like that around it, a little darker where they swim through, and show only this layer</dd>
+      <dt>h</dt><dd>Front in orange, middle in green and back in blue. Solid is filled, and where animals swim through is checkered</dd>
+      <dt>m</dt><dd>Show the animals where they are, to see what covers them</dd>
+      <dt>Ctrl+S</dt><dd>Save your tank, with a copy. It stays in this browser, and nobody else sees it. The Copies tab goes back to one, or to the tank as it was at first</dd>
+      <dt>Ctrl+Z, Ctrl+Shift+Z</dt><dd>Undo, and redo. Ctrl+Y redoes too</dd>
+    </dl>
+    <h2>The tank</h2>
+    <dl>
+      <dt>1 to 3, or y</dt><dd>Call a small, medium or big jellyfish, or any</dd>
+      <dt>4 to 8</dt><dd>Call the octopus, sea turtle, squid, eel or pufferfish</dd>
+      <dt>9, 0</dt><dd>Call a shark, which hunts the fish</dd>
+      <dt>v</dt><dd>Make the volcano erupt</dd>
+      <dt>Delete, or Eat fish</dt><dd>Piranhas eat everything that swims, except the main fish</dd>
+      <dt>Click</dt><dd>Try the pufferfish, the jellyfish, the flowers, the caves, the volcano and the treasure chest</dd>
+    </dl>
+  </dialog>
+</body>
+</html>

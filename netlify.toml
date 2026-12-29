@@ -1,4 +1,0 @@
-# Netlify shows the files in public/. They are built already, from the fishtank repository.
-[build]
-  publish = "public"
-  command = ""
